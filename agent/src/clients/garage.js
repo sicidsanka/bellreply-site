@@ -3,6 +3,8 @@
 export default {
   name: "Canal Road Garage",
   phone: "01632 960 983",
+  // Name of the Cloudflare secret that holds this client's email address.
+  emailSetting: "NOTIFY_EMAIL_GARAGE",
   // Other websites allowed to use this agent, e.g. ["https://www.example.co.uk"]
   sites: [],
   // Opening hours in UK time. 0 is Sunday. null means closed.

@@ -141,7 +141,9 @@ async function ask(env, client, messages, sent) {
 }
 
 async function email(env, client, lead, messages) {
-  if (!env.RESEND_API_KEY || !env.NOTIFY_EMAIL) throw new Error("Email is not set up");
+  // Each client can have its own address; without one, enquiries go to NOTIFY_EMAIL.
+  const to = env[client.emailSetting] || env.NOTIFY_EMAIL;
+  if (!env.RESEND_API_KEY || !to) throw new Error("Email is not set up");
   const transcript = messages.map(m => `${m.role === "user" ? "Customer" : "AI agent"}: ${m.text}`).join("\n\n");
   const res = await fetch(`${env.RESEND_BASE || "https://api.resend.com"}/emails`, {
     method: "POST",
@@ -149,7 +151,7 @@ async function email(env, client, lead, messages) {
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify({
       from: env.FROM_EMAIL || "Bellreply <onboarding@resend.dev>",
-      to: [env.NOTIFY_EMAIL],
+      to: [to],
       subject: `New enquiry for ${client.name}: ${lead.name}`,
       text: `Name: ${lead.name}\nContact: ${lead.contact}\nNeeds: ${lead.reason}\n\n--- Conversation ---\n\n${transcript}\n\nThe details were collected by an AI agent. Check them with the customer.`
     })
