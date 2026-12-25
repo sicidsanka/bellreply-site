@@ -273,7 +273,7 @@ function chips(){
  const set=state==="offer"?["Yes please","No thanks"]:state?[]:now.chips;
  $("chips").replaceChildren(...set.map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>send(t);return b}));
 }
-document.querySelectorAll(".menu a").forEach(a=>a.onclick=()=>a.closest("details").open=false);
+document.querySelectorAll(".menu a").forEach(a=>a.onclick=()=>{a.closest("details").open=false});
 for(const k in businesses){const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>choose(k);$("pick").append(b)}
 choose("Salon");
 $("ask").onsubmit=e=>{e.preventDefault();send($("q").value);$("q").value=""};
