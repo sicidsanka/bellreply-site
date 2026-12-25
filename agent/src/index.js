@@ -1,4 +1,7 @@
 import garage from "./clients/garage.js";
+import { TOPICS } from "./records.js";
+import { store, reportPage, monthlyEmail } from "./report.js";
+export { Records } from "./records.js";
 
 const CLIENTS = { garage };
 
@@ -9,27 +12,34 @@ const SCHEMA = {
   type: "object",
   properties: {
     reply: { type: "string" },
+    answered: { type: "boolean" },
+    topic: { type: "string", enum: TOPICS },
     enquiry_ready: { type: "boolean" },
     name: { type: "string" },
     contact: { type: "string" },
     reason: { type: "string" }
   },
-  required: ["reply", "enquiry_ready", "name", "contact", "reason"]
+  required: ["reply", "answered", "topic", "enquiry_ready", "name", "contact", "reason"]
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/status") {
-      return json({ ai: !!env.GEMINI_API_KEY, email: !!(env.RESEND_API_KEY && env.NOTIFY_EMAIL), model: env.GEMINI_MODEL });
+      return json({ ai: !!env.GEMINI_API_KEY, email: !!(env.RESEND_API_KEY && env.NOTIFY_EMAIL), reports: (env.REPORT_PASSWORD || "").length >= 12, model: env.GEMINI_MODEL });
     }
-    if (url.pathname === "/api/chat") return chat(request, env, url);
+    if (url.pathname === "/api/chat") return chat(request, env, url, ctx);
+    if (url.pathname === "/report") return reportPage(request, env, url, CLIENTS);
     return env.ASSETS.fetch(request);
+  },
+  async scheduled(event, env) {
+    await monthlyEmail(env, CLIENTS, sendEmail, event.scheduledTime);
   }
 };
 
-async function chat(request, env, url) {
-  const client = CLIENTS[url.searchParams.get("client") || ""];
+async function chat(request, env, url, ctx) {
+  const id = url.searchParams.get("client") || "";
+  const client = Object.hasOwn(CLIENTS, id) && CLIENTS[id];
   if (!client) return json({ error: "Unknown client" }, 404);
 
   // Only this site and the client's own websites may use the agent.
@@ -59,28 +69,35 @@ async function chat(request, env, url) {
   if (!messages.length || messages.at(-1).role !== "user") return json({ error: "No message" }, 400, cors);
 
   const sent = body.sent === true;
+  // Save the exchange for the monthly review. A failure here never affects the customer.
+  const chatId = /^[0-9a-f-]{36}$/.test(body.chat) ? body.chat : crypto.randomUUID();
+  const answer = (data, info = {}) => {
+    ctx.waitUntil(store(env, id).save({ chat: chatId, question: messages.at(-1).text, reply: data.reply, ...info }).catch(e => console.error("Saving failed:", e.message)));
+    return json(data, 200, cors);
+  };
   let out;
   try {
     out = await ask(env, client, messages, sent);
   } catch (e) {
     console.error("AI request failed:", e.message);
-    return json({ reply: `Sorry, I can't answer at the moment. Please call ${client.name} on ${client.phone}.`, failed: true }, 200, cors);
+    return answer({ reply: `Sorry, I can't answer at the moment. Please call ${client.name} on ${client.phone}.`, failed: true }, { failed: true });
   }
 
+  const info = { topic: out.topic, gap: out.answered === false };
   if (out.enquiry_ready && !sent) {
     const lead = { name: clean(out.name, 80), contact: clean(out.contact, 120), reason: clean(out.reason, 400) };
     if (lead.name && lead.reason && realContact(lead.contact, messages)) {
       try {
         await email(env, client, lead, messages);
-        return json({ reply: `Thanks, ${lead.name}. I've passed your enquiry to the team, and they'll contact you on ${lead.contact} when they're open. Nothing is booked until they confirm it with you.`, sent: true }, 200, cors);
+        return answer({ reply: `Thanks, ${lead.name}. I've passed your enquiry to the team, and they'll contact you on ${lead.contact} when they're open. Nothing is booked until they confirm it with you.`, sent: true }, { ...info, lead: true });
       } catch (e) {
         console.error("Email failed:", e.message);
-        return json({ reply: `Sorry, I couldn't send your enquiry to the team. Please call ${client.name} on ${client.phone}.` }, 200, cors);
+        return answer({ reply: `Sorry, I couldn't send your enquiry to the team. Please call ${client.name} on ${client.phone}.` }, { failed: true });
       }
     }
-    return json({ reply: "What's the best phone number or email address for the team to contact you on?" }, 200, cors);
+    return answer({ reply: "What's the best phone number or email address for the team to contact you on?" }, info);
   }
-  return json({ reply: out.reply }, 200, cors);
+  return answer({ reply: out.reply }, info);
 }
 
 function instructions(client, sent) {
@@ -110,7 +127,7 @@ ${sent ? `An enquiry has already been sent in this chat. Always set enquiry_read
 : `When the customer wants a booking, a quote or a call back, collect: their name, one phone number or email address, and what they need (with the car's make and model if relevant). Ask for one thing at a time, and don't ask again for what you already have. Set enquiry_ready to true only when the customer has asked for or agreed to contact from the team AND has given a name, a contact and a reason. Never say the enquiry has been sent; the system confirms that.`}
 
 OUTPUT
-Return only JSON: {"reply": your message, "enquiry_ready": true or false, "name": "", "contact": exactly as the customer wrote it, "reason": a short factual summary}. Use empty strings for anything not given.`;
+Return only JSON: {"reply": your message, "answered": false only if the customer asked something about the business that the facts don't cover, otherwise true, "topic": the closest of ${TOPICS.join(", ")}, "enquiry_ready": true or false, "name": "", "contact": exactly as the customer wrote it, "reason": a short factual summary}. Use empty strings for anything not given.`;
 }
 
 async function ask(env, client, messages, sent) {
@@ -143,18 +160,18 @@ async function ask(env, client, messages, sent) {
 async function email(env, client, lead, messages) {
   // Each client can have its own address; without one, enquiries go to NOTIFY_EMAIL.
   const to = env[client.emailSetting] || env.NOTIFY_EMAIL;
-  if (!env.RESEND_API_KEY || !to) throw new Error("Email is not set up");
   const transcript = messages.map(m => `${m.role === "user" ? "Customer" : "AI agent"}: ${m.text}`).join("\n\n");
+  await sendEmail(env, to, `New enquiry for ${client.name}: ${lead.name}`,
+    `Name: ${lead.name}\nContact: ${lead.contact}\nNeeds: ${lead.reason}\n\n--- Conversation ---\n\n${transcript}\n\nThe details were collected by an AI agent. Check them with the customer.`);
+}
+
+async function sendEmail(env, to, subject, text) {
+  if (!env.RESEND_API_KEY || !to) throw new Error("Email is not set up");
   const res = await fetch(`${env.RESEND_BASE || "https://api.resend.com"}/emails`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.RESEND_API_KEY}` },
     signal: AbortSignal.timeout(10000),
-    body: JSON.stringify({
-      from: env.FROM_EMAIL || "Bellreply <onboarding@resend.dev>",
-      to: [to],
-      subject: `New enquiry for ${client.name}: ${lead.name}`,
-      text: `Name: ${lead.name}\nContact: ${lead.contact}\nNeeds: ${lead.reason}\n\n--- Conversation ---\n\n${transcript}\n\nThe details were collected by an AI agent. Check them with the customer.`
-    })
+    body: JSON.stringify({ from: env.FROM_EMAIL || "Bellreply <onboarding@resend.dev>", to: [to], subject, text })
   });
   if (!res.ok) throw new Error(`Resend returned ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }

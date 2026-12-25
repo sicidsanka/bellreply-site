@@ -29,11 +29,11 @@ form button{border:0;background:none;color:var(--c);font-weight:600;padding:0 18
 <section class="box" role="dialog" hidden><div class="head"><div><b></b><span>AI assistant</span></div><button class="close" type="button">Close</button></div>
 <div class="log" role="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
 <form><input maxlength="1000" autocomplete="off" aria-label="Your question" placeholder="Type a question"><button>Send</button></form>
-<p class="note">You're chatting with AI, which can make mistakes. Please don't share card or health details.</p></section>`;
+<p class="note">You're chatting with AI, which can make mistakes. Please don't share card or health details. Chats are saved for up to 30 days.</p></section>`;
   host.style.setProperty("--c", colour);
   const $ = s => root.querySelector(s), box = $(".box"), open = $(".open"), log = $(".log"), input = $("input"), send = $("form button");
   $(".head b").textContent = name; box.setAttribute("aria-label", "Chat with " + name);
-  const messages = []; let sent = false, busy = false;
+  const chat = crypto.randomUUID(), messages = []; let sent = false, busy = false;
   const show = (role, text) => { const d = document.createElement("div"); d.className = "m " + role; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; };
   show("agent", `Hello, I'm the AI assistant for ${name}. I can answer questions about prices, services and opening hours, or pass a request to the team.`);
   open.onclick = () => { box.hidden = false; open.hidden = true; input.focus(); };
@@ -47,7 +47,7 @@ form button{border:0;background:none;color:var(--c);font-weight:600;padding:0 18
     messages.push({ role: "user", text }); show("user", text);
     const wait = show("agent", "Typing…");
     try {
-      const r = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: messages.slice(-24), sent }) });
+      const r = await fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat, messages: messages.slice(-24), sent }) });
       const d = await r.json();
       if (!d.reply) throw 0;
       wait.textContent = d.reply;
