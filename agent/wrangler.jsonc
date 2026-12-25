@@ -1,0 +1,12 @@
+{
+  "name": "bellreply-agent",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // The AI model. Change this one line to switch model.
+  "vars": { "GEMINI_MODEL": "gemini-3.8-flash" },
+  // At most 15 messages a minute from one visitor.
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 15, "period": 60 } }],
+  // Keep secrets that were added in the Cloudflare dashboard.
+  "keep_vars": true
+}
