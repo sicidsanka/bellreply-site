@@ -36,13 +36,24 @@ header .btn{padding:9px 16px;font-size:16px}
 .menu nav{position:absolute;right:0;top:54px;background:#fff;border:1px solid var(--line);flex-direction:column;gap:0;padding:8px 22px;width:230px}
 .menu nav a{padding:12px 0}
 .hero{background:var(--petrol);color:#fff;overflow:hidden}
-.hero .wrap{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(40px,5vw,80px);align-items:center;padding-block:clamp(56px,6vw,96px);min-height:min(calc(100vh - 77px),820px)}
-.hero h1{font-size:clamp(40px,4.1vw,62px);line-height:1.05;letter-spacing:-.03em}
-.hero p.lead{font-size:20px;line-height:1.55;color:#D3E2E5;margin:24px 0 34px;max-width:30em}
+.hero .wrap{padding-block:clamp(48px,5vw,80px) 40px}
+.slides{display:grid}
+.slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(40px,5vw,80px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.slide.on{opacity:1;visibility:visible}
+.pitch{padding-top:clamp(24px,5vw,76px)}
+.title{font-size:clamp(38px,4.1vw,62px);font-weight:600;line-height:1.05;letter-spacing:-.03em}
+.hero p.lead{font-size:20px;line-height:1.55;color:#D3E2E5;margin-top:24px;max-width:30em}
+.foot{display:grid;grid-template-columns:auto 1fr auto;gap:16px 28px;align-items:center;margin-top:36px;padding-top:28px;border-top:1px solid #2B5964}
+.terms{color:#D3E2E5;font-size:16.5px;max-width:26em;line-height:1.45}
+.ctl{display:flex;align-items:center;gap:20px}.tabs{display:flex;gap:4px}
+.ctl button{background:none;border:0;color:#C9DBDE;padding:12px 14px;cursor:pointer;font-size:16px}
+.tabs button{border-bottom:3px solid transparent}.tabs button[aria-pressed=true]{color:#fff;font-weight:600;border-color:var(--brass)}
+.ctl button:hover{color:#fff}.pause{text-decoration:underline;text-underline-offset:5px;min-width:5em}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn{background:#fff;color:var(--petrol);border-color:#fff;padding:15px 24px}.hero .btn:hover{background:#DDE9EB}
 .hero .btn.alt{background:none;color:#fff;border-color:#7FA0A7}.hero .btn.alt:hover{background:#174B57}
 .hero :focus-visible{outline-color:var(--brass)}
+.sticky{display:none}
 .scene{container-type:inline-size;position:relative;color:var(--ink);aspect-ratio:1/.86}
 .scene>*{font-size:2.45cqw;line-height:1.45;position:absolute}
 .scene b{font-weight:600}
@@ -50,14 +61,14 @@ header .btn{padding:9px 16px;font-size:16px}
 .bar{display:flex;align-items:center;gap:.45em;background:#DDE6E8;padding:.7em 1em}
 .bar i{width:.65em;height:.65em;border-radius:50%;background:#A9BCC0}.bar span{margin-left:1em;background:#fff;border-radius:.3em;padding:.15em 1em;font-size:.9em;color:var(--soft);flex:1}
 .page{padding:1.3em 1.8em}
-.top{display:flex;gap:1.4em;align-items:baseline;color:var(--soft);padding-bottom:1.1em;border-bottom:1px solid var(--line)}.top b{color:var(--ink);margin-right:auto;font-size:1.1em}
+.top{display:flex;gap:1.4em;align-items:baseline;color:var(--soft);padding-bottom:1.1em;border-bottom:1px solid var(--line)}.top b{color:var(--a);margin-right:auto;font-size:1.1em}
 .big{font-size:2.15em;font-weight:600;line-height:1.08;letter-spacing:-.025em;margin-top:.8em;max-width:8em}
 .sub{color:var(--soft);margin-top:.7em}
-.page dl{margin-top:1.8em;width:40%}.page dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:.55em 0}.page dd{margin:0;font-weight:600}
+.page dl{margin-top:1.8em;width:42%}.page dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:.55em 0}.page dd{margin:0;font-weight:600}
 .agent{right:0;top:27%;width:50%;background:#fff;border-radius:.6em;overflow:hidden;box-shadow:0 1.2em 3em rgba(7,42,50,.32),0 0 0 1px rgba(7,42,50,.1);padding-bottom:1.1em;display:flex;flex-direction:column}
-.ahead{background:var(--deep);color:#fff;padding:.8em 1.1em;display:flex;justify-content:space-between;gap:1em;margin-bottom:.4em}.ahead span{color:#B9CFD3}
+.ahead{background:var(--a);color:#fff;padding:.8em 1.1em;display:flex;justify-content:space-between;gap:1em;margin-bottom:.4em}.ahead span{color:#fff;opacity:.8}
 .agent p{margin:.6em 1.1em 0;padding:.6em .85em;border-radius:.5em;max-width:84%}
-.agent .you{background:var(--petrol);color:#fff;align-self:flex-end}.agent .it{background:#E8EFF0}
+.agent .you{background:var(--a);color:#fff;align-self:flex-end}.agent .it{background:#E8EFF0}
 .mail{left:6%;bottom:0;width:41%;background:#fff;border-radius:.5em;border-left:.35em solid var(--brass);padding:1em 1.2em;box-shadow:0 1.2em 3em rgba(7,42,50,.32),0 0 0 1px rgba(7,42,50,.1)}
 .mhead{display:flex;justify-content:space-between;margin-bottom:.35em}.mhead span,.mail .s{color:var(--soft)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);align-items:center}
@@ -113,14 +124,32 @@ footer svg{height:32px;width:auto;display:block;margin-bottom:14px}footer nav{fl
 footer :focus-visible{outline-color:var(--brass)}
 @media(max-width:980px){header nav.main{display:none}.menu{display:block}}
 @media(max-width:820px){
- .hero .wrap,.split,.duo{grid-template-columns:minmax(0,1fr)}
- .hero .wrap{min-height:0}
+ .split,.duo{grid-template-columns:minmax(0,1fr)}
  .duo{align-items:start}
  .chat{height:520px}
  .hero p.lead{font-size:18.5px}
 }
 @media(max-width:520px){header .wrap{gap:18px;height:68px}header .btn{display:none}.fees,.demo{grid-template-columns:1fr}.fees>div+div{border-left:0;border-top:1px solid var(--line)}.inc{columns:1}.brand svg{height:34px}}
-@media(max-width:600px){.scene{aspect-ratio:1/1.47}.scene>*{font-size:3.55cqw}.site{inset:0 0 14% 0}.top span{display:none}.big{font-size:1.75em}.page dl{display:none}.sub{display:none}.agent{width:84%;top:32%}.mail{width:66%;left:0}.acts .btn{width:100%;text-align:center}}
+@media(max-width:1180px){.foot{grid-template-columns:1fr auto}.terms{grid-row:2;grid-column:1/-1}}
+/* Phones and small tablets: swipe through the chats, with the main button always in reach */
+@media(max-width:820px){
+ .hero .wrap{padding:0 0 30px;display:flex;flex-direction:column}
+ .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+ .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;opacity:1;visibility:visible;display:flex;flex-direction:column;gap:22px;padding:26px var(--pad) 8px;transition:none}
+ .pitch{padding:0}.title{font-size:clamp(30px,8.3vw,44px)}.hero p.lead{font-size:17px;line-height:1.5;margin-top:12px}
+ .scene{aspect-ratio:auto;container-type:normal;margin-top:auto;padding-bottom:4px;width:100%;max-width:480px}
+ .scene>*{position:static;font-size:15.5px}
+ .site{display:none}
+ .agent{width:100%;box-shadow:none;border-radius:12px;padding-bottom:38px}
+ .ahead{padding:13px 16px}.agent p{margin:9px 14px 0;padding:10px 13px}
+ .mail{position:relative;left:0;width:auto;margin:-24px 14px 0;box-shadow:0 8px 24px rgba(7,42,50,.28);border-radius:8px;padding:13px 16px}
+ .foot{display:contents}
+ .ctl{order:-1;padding:10px var(--pad) 0}.tabs{width:100%;max-width:480px}.tabs button{flex:1;padding:12px 4px;border-bottom:3px solid #2B5964}.pause{display:none}
+ .acts{display:none}.terms{font-size:16px;padding:16px var(--pad) 0}
+ .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .25s,visibility .25s}
+ .sticky a{display:block;text-align:center}.sticky.off{transform:translateY(100%);visibility:hidden}
+ footer .wrap{padding-bottom:40px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -133,30 +162,43 @@ footer :focus-visible{outline-color:var(--brass)}
 <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#process">Process</a><a href="#data">Data protection</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav></details>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
- <div class="pitch"><h1>AI agents that manage your customer enquiries</h1>
- <p class="lead">Bellreply designs, installs and manages AI agents for business websites. They answer routine questions at any hour and pass every enquiry that needs a person to your team.</p>
- <div class="acts"><a class="btn" href="#contact">Request a consultation</a><a class="btn alt" href="#demonstration">Try the demonstration</a></div></div>
- <div class="scene" role="img" aria-label="Illustration: an AI agent on a garage’s website takes a brake check enquiry, and the details arrive in the garage’s inbox.">
-  <div class="site" aria-hidden="true">
-   <div class="bar"><i></i><i></i><i></i><span>canalroadgarage.example</span></div>
-   <div class="page">
-    <div class="top"><b>Canal Road Garage</b><span>Servicing</span><span>MOT</span><span>Contact</span></div>
-    <p class="big">Servicing, repairs and MOTs</p>
-    <p class="sub">Unit 3, Canal Road</p>
-    <dl><div><dt>MOT</dt><dd>£45</dd></div><div><dt>Interim service</dt><dd>£129</dd></div><div><dt>Full service</dt><dd>£219</dd></div></dl>
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Examples of Bellreply agents"><div class="wrap">
+ <div class="slides" id="slides">
+  <div class="slide on" role="group" aria-label="Garage example, 1 of 3" style="--a:#3C5865">
+   <div class="pitch"><h1 class="title">AI agents that manage your customer enquiries</h1><p class="lead">Bellreply designs, installs and manages AI agents for business websites. They answer routine questions at any hour and pass the rest to your team.</p></div>
+   <div class="scene" role="img" aria-label="Illustration: a customer chats with the AI agent on the Canal Road Garage website, and the enquiry arrives in the inbox as: Sam, brake check.">
+    <div class="site" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>canalroadgarage.example</span></div>
+     <div class="page"><div class="top"><b>Canal Road Garage</b><span>Servicing</span><span>MOT</span><span>Contact</span></div><p class="big">Servicing, repairs and MOTs</p><p class="sub">Unit 3, Canal Road</p>
+     <dl><div><dt>MOT</dt><dd>£45</dd></div><div><dt>Interim service</dt><dd>£129</dd></div><div><dt>Full service</dt><dd>£219</dd></div></dl></div></div>
+    <div class="agent" aria-hidden="true"><div class="ahead"><b>AI assistant</b><span>Canal Road Garage</span></div><p class="you">My brakes are squealing. Can you look at them?</p><p class="it">Yes. I can’t tell you if the car is safe, so please don’t drive it until it’s been checked. Shall I ask the team to call you?</p><p class="you">Yes please. It’s Sam.</p></div>
+    <div class="mail" aria-hidden="true"><div class="mhead"><b>New enquiry</b><span>23:31</span></div><p>Sam, brake check</p><p class="s">Requested a call when you open</p></div>
    </div>
   </div>
-  <div class="agent" aria-hidden="true">
-   <div class="ahead"><b>AI assistant</b><span>Canal Road Garage</span></div>
-   <p class="you">My brakes are squealing. Can you look at them?</p>
-   <p class="it">Yes. I can’t tell you if the car is safe, so please don’t drive it until it’s been checked. Shall I ask the team to call you?</p>
-   <p class="you">Yes please. It’s Sam.</p>
+  <div class="slide" role="group" aria-label="Restaurant example, 2 of 3" style="--a:#6B2A2F">
+   <div class="pitch"><h2 class="title">Take booking requests while you serve</h2><p class="lead">Your agent answers questions about menus, prices and opening times during a busy service. Allergies and large groups always go to a person.</p></div>
+   <div class="scene" role="img" aria-label="Illustration: a customer chats with the AI agent on the Olive &amp; Ember website, and the enquiry arrives in the inbox as: Priya, table for eight.">
+    <div class="site" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>oliveandember.example</span></div>
+     <div class="page"><div class="top"><b>Olive &amp; Ember</b><span>Menu</span><span>Groups</span><span>Contact</span></div><p class="big">Wood-fired food on Market Row</p><p class="sub">8 Market Row</p>
+     <dl><div><dt>Two-course lunch</dt><dd>£18</dd></div><div><dt>Mains from</dt><dd>£14</dd></div><div><dt>Children’s menu</dt><dd>£8.50</dd></div></dl></div></div>
+    <div class="agent" aria-hidden="true"><div class="ahead"><b>AI assistant</b><span>Olive &amp; Ember</span></div><p class="you">Can we have a table for eight on Saturday? One of us has a nut allergy.</p><p class="it">I’ll ask the team. The kitchen will talk to you about the allergy before anything is confirmed. What name should they ask for?</p><p class="you">Priya.</p></div>
+    <div class="mail" aria-hidden="true"><div class="mhead"><b>New enquiry</b><span>19:12</span></div><p>Priya, table for eight</p><p class="s">Nut allergy. Call before confirming</p></div>
+   </div>
   </div>
-  <div class="mail" aria-hidden="true">
-   <div class="mhead"><b>New enquiry</b><span>23:31</span></div>
-   <p>Sam, brake check</p><p class="s">Requested a call when you open</p>
+  <div class="slide" role="group" aria-label="Clinic example, 3 of 3" style="--a:#27509B">
+   <div class="pitch"><h2 class="title">Answer patients after the phones close</h2><p class="lead">Your agent explains fees, registration and opening hours in the evening, and leaves reception a clear list of people to call back.</p></div>
+   <div class="scene" role="img" aria-label="Illustration: a customer chats with the AI agent on the Marlow Street Dental website, and the enquiry arrives in the inbox as: Daniel, new patient check-up.">
+    <div class="site" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>marlowstreetdental.example</span></div>
+     <div class="page"><div class="top"><b>Marlow Street Dental</b><span>Treatments</span><span>Fees</span><span>Contact</span></div><p class="big">Private dental care for families</p><p class="sub">14 Marlow Street</p>
+     <dl><div><dt>New patient check-up</dt><dd>£65</dd></div><div><dt>Hygienist</dt><dd>£72</dd></div><div><dt>Whitening consultation</dt><dd>£40</dd></div></dl></div></div>
+    <div class="agent" aria-hidden="true"><div class="ahead"><b>AI assistant</b><span>Marlow Street Dental</span></div><p class="you">Are you taking new patients? How much is a check-up?</p><p class="it">Yes, we are. A new patient check-up is £65. Shall I ask reception to call you?</p><p class="you">Yes, after 5pm. I’m Daniel.</p></div>
+    <div class="mail" aria-hidden="true"><div class="mhead"><b>New enquiry</b><span>21:47</span></div><p>Daniel, new patient check-up</p><p class="s">Prefers a call after 5pm</p></div>
+   </div>
   </div>
+ </div>
+ <div class="foot">
+  <div class="acts"><a class="btn" href="#contact">Request a consultation</a><a class="btn alt" href="#demonstration">Try the demonstration</a></div>
+  <p class="terms">£250 setup, then £79 a month. You test the agent before any customer does.</p>
+  <div class="ctl"><div class="tabs"><button type="button" aria-pressed="true">Garage</button><button type="button" aria-pressed="false">Restaurant</button><button type="button" aria-pressed="false">Clinic</button></div><button type="button" class="pause" id="pause">Pause</button></div>
  </div>
 </div></section>
 
@@ -242,6 +284,7 @@ footer :focus-visible{outline-color:var(--brass)}
 </div></section>
 </main>
 <footer><div class="wrap"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 247 68" role="img" aria-label="Bellreply"><g fill="#F5B82E"><path class="cap" d="M28 7h8a3 3 0 0 1 0 6h-2v8h-4v-8h-2a3 3 0 0 1 0-6Z"/><path fill-rule="evenodd" d="M9 43A23 23 0 0 1 55 43ZM25.86 24.93A7.6 7.6 0 1 0 33.16 36.16A6.8 6.8 0 1 1 25.86 24.93Z"/><path d="M9 46H55A4 4 0 0 1 55 54H26L14 62V54H9A4 4 0 0 1 9 46Z"/></g><path fill="#fff" d="M78.91 49V19.1H90.64Q96.24 19.1 98.73 21.13Q101.22 23.16 101.22 26.61Q101.22 28.84 100.15 30.22Q99.08 31.6 96.89 32.25V33.17Q99.81 33.82 101.32 35.47Q102.83 37.12 102.83 40.26Q102.83 44.21 100.25 46.6Q97.66 49 91.72 49ZM85.05 44.4H90.87Q93.79 44.4 95.09 43.23Q96.39 42.06 96.39 40.03Q96.39 37.77 94.94 36.71Q93.48 35.66 90.87 35.66H85.05ZM85.05 31.14H90.18Q92.37 31.14 93.65 30.24Q94.94 29.34 94.94 27.42Q94.94 23.7 90.18 23.7H85.05ZM115.24 49.58Q109.8 49.58 106.94 46.32Q104.09 43.06 104.09 37.46Q104.09 33.7 105.37 31.02Q106.66 28.34 109.13 26.88Q111.6 25.43 115.16 25.43Q120.3 25.43 123.04 28.53Q125.78 31.64 125.78 37.65V38.96H110.14Q110.33 41.87 111.66 43.54Q112.98 45.2 115.24 45.2Q117.04 45.2 118.14 44.13Q119.23 43.06 119.57 41.64H125.48Q125.13 43.75 123.94 45.55Q122.75 47.35 120.61 48.46Q118.46 49.58 115.24 49.58ZM110.14 35.05H119.73Q119.57 32.44 118.42 31Q117.27 29.57 115.13 29.57Q113.02 29.57 111.73 30.93Q110.45 32.29 110.14 35.05ZM130.45 49Q129.38 47.77 128.93 46.22Q128.49 44.67 128.49 42.14V18.33H134.7V41.49Q134.7 44.4 135.35 46.03Q136.01 47.66 137.08 48.77V49ZM141.28 49Q140.21 47.77 139.77 46.22Q139.33 44.67 139.33 42.14V18.33H145.54V41.49Q145.54 44.4 146.19 46.03Q146.84 47.66 147.92 48.77V49ZM150.17 49V26H155.84V30.22H156.76Q156.99 29.07 157.62 28.05Q158.25 27.04 159.56 26.4Q160.86 25.77 163.05 25.77H164.27V31.37H162.59Q159.33 31.37 157.85 33.02Q156.38 34.66 156.38 37.96V49ZM176.68 49.58Q171.24 49.58 168.38 46.32Q165.53 43.06 165.53 37.46Q165.53 33.7 166.81 31.02Q168.09 28.34 170.57 26.88Q173.04 25.43 176.6 25.43Q181.74 25.43 184.48 28.53Q187.22 31.64 187.22 37.65V38.96H171.58Q171.78 41.87 173.1 43.54Q174.42 45.2 176.68 45.2Q178.48 45.2 179.58 44.13Q180.67 43.06 181.01 41.64H186.92Q186.57 43.75 185.38 45.55Q184.19 47.35 182.05 48.46Q179.9 49.58 176.68 49.58ZM171.58 35.05H181.17Q181.01 32.44 179.86 31Q178.71 29.57 176.57 29.57Q174.46 29.57 173.17 30.93Q171.89 32.29 171.58 35.05ZM190.01 56.67V26H195.76V28.99H196.68Q197.48 27.53 199.02 26.54Q200.55 25.54 203.12 25.54Q206.26 25.54 208.29 27.09Q210.33 28.65 211.32 31.35Q212.32 34.05 212.32 37.54Q212.32 41.06 211.3 43.77Q210.29 46.47 208.24 47.97Q206.19 49.46 203.12 49.46Q200.9 49.46 199.44 48.66Q197.98 47.85 197.14 46.47H196.22V56.67ZM201.36 45.09Q203.46 45.09 204.67 43.19Q205.88 41.3 205.88 37.5Q205.88 33.7 204.67 31.81Q203.46 29.91 201.36 29.91Q199.02 29.91 197.62 31.94Q196.22 33.97 196.22 37.5Q196.22 40.99 197.62 43.04Q199.02 45.09 201.36 45.09ZM217.14 49Q216.06 47.77 215.62 46.22Q215.18 44.67 215.18 42.14V18.33H221.39V41.49Q221.39 44.4 222.04 46.03Q222.7 47.66 223.77 48.77V49ZM227.51 56.67V56.59Q228.47 55.02 229.58 52.95Q230.7 50.88 231.54 49L223.64 26.23V26H229.78L232.15 32.9Q232.73 34.55 233.3 36.43Q233.88 38.3 234.45 41.18H235.37Q235.95 38.3 236.52 36.43Q237.1 34.55 237.67 32.9L240.05 26H245.88V26.23L238.82 45.86Q237.44 49.73 236.16 52.47Q234.88 55.21 233.99 56.67Z"/></svg><p>AI agents for customer enquiries</p></div><div><nav aria-label="Footer"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#process">Process</a><a href="#data">Data protection</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav><p style="margin-top:14px">This website sets no cookies.</p></div></div></footer>
+<div class="sticky" id="sticky"><a class="btn" href="#contact">Request a consultation</a></div>
 
 <script>
 // ---- CHANGE THIS: the address that demo bookings go to ----
@@ -330,6 +373,22 @@ for(const k in businesses){const b=document.createElement("button");b.type="butt
 choose("Salon");
 $("ask").onsubmit=e=>{e.preventDefault();send($("q").value);$("q").value=""};
 
+// Hero slider: fades on large screens, swipes on phones
+{
+ const box=$("slides"),slides=[...box.children],tabs=[...document.querySelectorAll(".tabs button")],pause=$("pause"),phone=matchMedia("(max-width:820px)"),still=matchMedia("(prefers-reduced-motion:reduce)");
+ let at=0,playing=!still.matches,hold=false;
+ const mark=i=>{at=i;slides.forEach((s,k)=>{s.classList.toggle("on",k===i);s.inert=!phone.matches&&k!==i});tabs.forEach((b,k)=>b.setAttribute("aria-pressed",k===i))};
+ const go=i=>{i=(i+slides.length)%slides.length;if(phone.matches)box.scrollTo({left:i*box.clientWidth,behavior:still.matches?"auto":"smooth"});else mark(i)};
+ const label=()=>pause.textContent=playing?"Pause":"Play";
+ tabs.forEach((b,i)=>b.onclick=()=>{playing=false;label();go(i)});
+ pause.onclick=()=>{playing=!playing;label()};
+ box.addEventListener("scroll",()=>{if(phone.matches){const i=Math.round(box.scrollLeft/box.clientWidth);if(i!==at)mark(i)}},{passive:true});
+ for(const [e,v] of [["mouseenter",true],["mouseleave",false],["focusin",true],["focusout",false]])$("hero").addEventListener(e,()=>hold=v);
+ phone.addEventListener("change",()=>{box.scrollLeft=0;mark(0)});
+ setInterval(()=>{if(playing&&!hold&&!phone.matches&&!document.hidden)go(at+1)},7000);
+ label();mark(0);
+ new IntersectionObserver(e=>$("sticky").classList.toggle("off",e[0].isIntersecting||e[0].boundingClientRect.top<0),{threshold:0}).observe($("contact"));
+}
 $("demo").onsubmit=e=>{e.preventDefault();
  if(!CONTACT_EMAIL){$("status").textContent="Online booking is not available at the moment.";return}
  const f=new FormData(e.target);
