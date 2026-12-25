@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bellreply | Website chat that answers when you're closed</title>
-<meta name="description" content="Bellreply sets up an AI chat assistant for dental practices and local businesses. It answers everyday questions and passes enquiries to your team.">
+<meta name="description" content="Bellreply builds AI agents that chat with customers on your business website, answer everyday questions and pass enquiries to your team.">
 <meta name="theme-color" content="#0C3B45">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiMwQzNCNDUiLz48ZyBmaWxsPSIjRjVCODJFIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMi41IDEwLjUpIHNjYWxlKDEuMTEpIj48cGF0aCBjbGFzcz0iY2FwIiBkPSJNMjggN2g4YTMgMyAwIDAgMSAwIDZoLTJ2OGgtNHYtOGgtMmEzIDMgMCAwIDEgMC02WiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTkgNDNBMjMgMjMgMCAwIDEgNTUgNDNaTTI1Ljg2IDI0LjkzQTcuNiA3LjYgMCAxIDAgMzMuMTYgMzYuMTZBNi44IDYuOCAwIDEgMSAyNS44NiAyNC45M1oiLz48cGF0aCBkPSJNOSA0Nkg1NUE0IDQgMCAwIDEgNTUgNTRIMjZMMTQgNjJWNTRIOUE0IDQgMCAwIDEgOSA0NloiLz48L2c+PC9zdmc+">
 <style>
@@ -50,6 +50,10 @@ h1{font-size:clamp(44px,5.4vw,78px);line-height:.98;letter-spacing:-.045em}
 .chat-top{background:var(--pink);padding:16px 22px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
 .chat-top strong{font-size:19px;letter-spacing:-.01em}
 .chat-top span{font-size:15px;white-space:nowrap}
+.pick{display:flex;background:var(--pink);padding:0 14px;gap:2px}
+.pick button{flex:1;border:0;background:none;padding:10px 4px;font-size:15.5px;cursor:pointer;border-radius:8px 8px 0 0}
+.pick button:hover{text-decoration:underline;text-underline-offset:4px}
+.pick button[aria-pressed=true]{background:#fff;font-weight:700;text-decoration:none}
 .log{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:86%;padding:10px 15px;font-size:16.5px;line-height:1.45;overflow-wrap:anywhere}
 .bot{background:var(--mist);border-radius:14px 14px 14px 3px;align-self:flex-start}
@@ -139,26 +143,27 @@ footer svg{height:30px;display:block}
 <section class="hero"><div class="wrap">
  <div class="say">
   <h1>Someone’s at the desk, even when you’re closed.</h1>
-  <p>Bellreply adds an AI chat assistant to your practice website. It answers everyday patient questions at any hour and leaves the enquiries for your team.</p>
+  <p>Bellreply builds AI agents for businesses of every kind. Yours chats with customers on your website, answers their questions at any hour and passes the enquiries to your team.</p>
   <a class="btn" href="#book">Book a demo</a>
  </div>
  <div class="chat" role="region" aria-label="Example chat">
-  <div class="chat-top"><strong>Marlow Street Dental</strong><span>Closed until 8:30</span></div>
+  <div class="chat-top"><strong id="biz"></strong><span id="shut"></span></div>
+  <div class="pick" id="pick" role="group" aria-label="Choose an example business"></div>
   <div class="log" id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
   <div class="chips" id="chips"></div>
   <form class="ask" id="ask"><input id="q" aria-label="Your question" placeholder="Ask about prices, hours…" autocomplete="off" maxlength="200"><button>Send</button></form>
-  <p class="note">Made-up practice with prepared answers. Nothing you type is sent.</p>
+  <p class="note">Made-up businesses with prepared answers. Nothing you type is sent.</p>
  </div>
  <button class="bell" id="bell" type="button"><svg viewBox="4 5 56 49" aria-hidden="true" fill="#F5B82E"><path class="cap" d="M28 7h8a3 3 0 0 1 0 6h-2v8h-4v-8h-2a3 3 0 0 1 0-6Z"/><path fill-rule="evenodd" d="M9 43A23 23 0 0 1 55 43ZM25.86 24.93A7.6 7.6 0 1 0 33.16 36.16A6.8 6.8 0 1 1 25.86 24.93Z"/><path d="M9 46H55A4 4 0 0 1 55 54H9A4 4 0 0 1 9 46Z"/></svg><span>Ring for an example question</span></button>
 </div></section>
 
 <section class="block morning"><div class="wrap">
- <div><h2>Open up to a list, not a backlog</h2><p class="lede">Each enquiry arrives with a name, a number and what the person needs, so reception can start calling back. Here’s an example night.</p></div>
+ <div><h2>Open up to a list, not a backlog</h2><p class="lede">Each enquiry arrives with a name, a number and what the person needs, so your team can start calling back. These are examples from four kinds of business.</p></div>
  <ul class="slip">
-  <li><time>19:12</time><div><h3>New patient check-up</h3><p>Asked about fees and parking. Prefers Thursday afternoon.</p></div></li>
-  <li><time>21:47</time><div><h3>Whitening consultation</h3><p>Has read the price list. Would like a call after 5pm.</p></div></li>
-  <li><time>23:30</time><div><h3>Broken filling</h3><p>Given the out-of-hours details. Wants the first call of the day.</p></div></li>
-  <li><time>06:55</time><div><h3>Moving an appointment</h3><p>Can’t make 10:15 today. Free any morning next week.</p></div></li>
+  <li><time>19:12</time><div><h3>Table for eight</h3><p>A restaurant. Birthday on Saturday, one guest with a nut allergy.</p></div></li>
+  <li><time>21:47</time><div><h3>Cut and colour</h3><p>A salon. Has seen the price list. Would like a Thursday after 5pm.</p></div></li>
+  <li><time>23:30</time><div><h3>MOT and a brake check</h3><p>A garage. Brakes are squealing. Wants the first call of the day.</p></div></li>
+  <li><time>06:55</time><div><h3>New patient check-up</h3><p>A dentist. Asked about fees and parking. Free any morning.</p></div></li>
  </ul>
 </div></section>
 
@@ -166,36 +171,36 @@ footer svg{height:30px;display:block}
  <h2>It knows when to stop talking</h2>
  <p class="lede">You decide what the assistant can answer. Everything else goes to a person.</p>
  <div class="lines">
-  <div><h3>Answers by itself</h3><ul><li>Opening hours, address and parking</li><li>Treatments you offer and what they cost</li><li>Whether you’re taking new patients</li><li>How to book, move or cancel</li></ul></div>
-  <div><h3>Passes to your team</h3><ul><li>Symptoms, diagnosis and treatment advice</li><li>Urgent problems, with your out-of-hours details</li><li>Complaints and anything about a patient’s record</li><li>Any question it has no answer for</li></ul></div>
+  <div><h3>Answers by itself</h3><ul><li>Opening hours, address and parking</li><li>What you offer and what it costs</li><li>Your policies, such as deposits and cancellations</li><li>How to book, move or cancel</li></ul></div>
+  <div><h3>Passes to your team</h3><ul><li>Complaints and refunds</li><li>Urgent problems and anything about safety</li><li>Quotes and advice that need an expert</li><li>Any question it has no answer for</li></ul></div>
  </div>
 </div></section>
 
 <section class="block steps" id="setup"><div class="wrap">
  <h2>How we set it up</h2>
  <ol>
-  <li><h3>We learn your practice</h3><p>You send your price list, hours and the questions reception hears most. We write the answers with you.</p></li>
-  <li><h3>You try to catch it out</h3><p>You get a private link to test. Ask it anything, and we’ll fix what isn’t right before patients see it.</p></li>
+  <li><h3>We learn your business</h3><p>You send your price list, hours and the questions your team hears most. We write the answers with you.</p></li>
+  <li><h3>You try to catch it out</h3><p>You get a private link to test. Ask it anything, and we’ll fix what isn’t right before customers see it.</p></li>
   <li><h3>We put it on your website</h3><p>It’s one line of code, added by us or your web person. Your site stays as it is.</p></li>
  </ol>
 </div></section>
 
 <section class="block price" id="pricing"><div class="wrap">
  <div><h2>One plan</h2><p class="sum" style="margin-top:40px">£79<small>a month, plus £250 to set up</small></p></div>
- <div><ul><li>Assistant written around your practice</li><li>Enquiries sent to your reception email</li><li>Monthly report of what people asked</li><li>Changes to prices, hours and answers</li></ul><p style="margin-top:28px"><a class="btn" href="#book">Book a demo</a></p></div>
+ <div><ul><li>AI agent written around your business</li><li>Enquiries sent to your business email</li><li>Monthly report of what people asked</li><li>Changes to prices, hours and answers</li></ul><p style="margin-top:28px"><a class="btn" href="#book">Book a demo</a></p></div>
 </div></section>
 
 <section class="block faq" id="questions"><div class="wrap">
  <h2>Questions</h2>
- <details><summary>Will patients know it’s AI?</summary><p>Yes. It says so at the start of every chat, and patients can ask for a person at any point.</p></details>
+ <details><summary>Will customers know it’s AI?</summary><p>Yes. It says so at the start of every chat, and customers can ask for a person at any point.</p></details>
  <details><summary>What if it gets something wrong?</summary><p>AI can make mistakes, so we limit it to answers you’ve approved, test it with you first and review chats each month. If you spot something, tell us and we’ll correct it.</p></details>
- <details><summary>What patient information does it collect?</summary><p>Only a name, contact details and the reason for the enquiry. It doesn’t connect to patient records. We agree in writing how that data is stored and when it’s deleted before you go live.</p></details>
+ <details><summary>What customer information does it collect?</summary><p>Only a name, contact details and the reason for the enquiry. We agree in writing how that data is stored and when it’s deleted before you go live.</p></details>
  <details><summary>Do we need a new website?</summary><p>No. The chat is added to the website you already have.</p></details>
- <details><summary>We’re not a dentist. Can we use it?</summary><p>Yes. It suits any local business that answers the same questions every day, such as salons, vets, opticians and garages.</p></details>
+ <details><summary>Does it work for my kind of business?</summary><p>If customers ask you the same questions again and again, yes. That includes salons, garages, restaurants, clinics, shops, estate agents, gyms and trades. We write each one from scratch around the business.</p></details>
 </div></section>
 
 <section class="block book" id="book"><div class="wrap">
- <div><h2>See it answer for your practice</h2><p class="lede">Tell us your website address. We’ll build a short example using your own services and show you.</p></div>
+ <div><h2>See it answer for your business</h2><p class="lede">Tell us your website address. We’ll build a short example using your own services and show you.</p></div>
  <form class="demo" id="demo">
   <label>Your name<input name="name" autocomplete="name" required></label>
   <label>Business website<input name="site" autocomplete="url" inputmode="url" required></label>
@@ -213,25 +218,67 @@ const CONTACT_EMAIL = "";
 
 const $ = id => document.getElementById(id);
 const log = $("log"), bell = $("bell");
-const answers = [
- {k:/swell|swollen|bleed|pain|hurt|ache|urgent|emergency|broken|broke|knocked|abscess/i, a:"I'm sorry, that sounds uncomfortable. I can’t give medical advice, but I can get you to someone who can. For urgent dental help now, call NHS 111. If you have trouble breathing or swallowing, or bleeding that won’t stop, call 999. Shall I ask the team to ring you first thing?", book:1},
- {k:/human|person|someone|receptionist|call me|speak/i, a:"Of course. The desk opens at 8:30. Shall I ask them to call you?", book:1},
- {k:/book|appointment|cancel|move|reschedul/i, a:"I can pass that to reception for the morning. What name should they ask for?", ask:1},
- {k:/new patient|taking|register|join|nhs/i, a:"Yes, we’re taking new private patients. We don’t have NHS places at the moment. Would you like a call about a first check-up?", book:1},
- {k:/whiten/i, a:"Whitening starts with a £40 consultation, and home kits are £295. A dentist needs to check it’s right for you first. Shall I ask the team to call you?", book:1},
- {k:/price|cost|much|fee|£|check.?up|hygien|clean/i, a:"A new patient check-up is £65, including X-rays if you need them. A hygienist visit is £72. Would you like to book one?", book:1},
- {k:/open|hour|close|time|saturday|sunday|weekend/i, a:"We’re open Monday to Friday, 8:30 to 5:30, and Saturday 9 to 1. We’re closed on Sunday."},
- {k:/park|where|address|bus|find/i, a:"We’re at 14 Marlow Street. There are four free spaces behind the building, and the car park opposite is £1.50 an hour."},
- {k:/nervous|scared|anxious|afraid/i, a:"Lots of people feel that way. You can ask for a longer first visit, and we won’t start any treatment that day. Shall I ask someone to call you?", book:1},
- {k:/\b(ai|robot|bot|real)\b/i, a:"I'm an AI assistant. I answer everyday questions and pass the rest to the team."},
- {k:/^(hi|hello|hey)\b/i, a:"Hello! Ask me about prices, opening hours, parking or booking."},
- {k:/thank/i, a:"You’re welcome. Is there anything else you'd like to know?"}
+const businesses = {
+ Salon:{name:"Fern & Foil Hair",shut:"Closed until 9:00",at:"9:00",
+  hours:"We’re open Tuesday to Saturday, 9 to 6, and until 8 on Thursday. We’re closed on Sunday and Monday.",
+  place:"We’re at 22 Fern Lane. There’s free parking on the street after 4pm.",
+  chips:["How much is a cut?","Do you do colour?","My scalp is burning"],
+  bell:["Are you open on Sunday?","Can I bring my daughter?","How much is a colour?","Can I speak to a person?"],
+  a:[{k:/burn|react|rash|itch|swell|allerg|hurt|pain/i,a:"I'm sorry, that needs a person. I can’t give medical advice. If a product is on your skin now, rinse it off with plenty of water and call NHS 111. If your face is swelling or you’re struggling to breathe, call 999. Shall I ask the team to call you?",book:1},
+   {k:/colou?r|highlight|balayage|dye|bleach/i,a:"Yes. A full colour starts at £70 and highlights at £85. You’ll need a free patch test at least 48 hours before. Shall I ask the team to call you?",book:1},
+   {k:/child|kid|daughter|\bson\b/i,a:"Yes, we cut children’s hair. It’s £16 for under-12s. Would you like to book?",book:1},
+   {k:/price|cost|much|cut|trim|£/i,a:"A cut and finish is £42, or £28 for short hair. Would you like to book one?",book:1}]},
+ Garage:{name:"Canal Road Garage",shut:"Closed until 8:00",at:"8:00",
+  hours:"We’re open Monday to Friday, 8 to 5:30, and Saturday 8 to 12. We’re closed on Sunday.",
+  place:"We’re at Unit 3, Canal Road. You can park in front of the workshop, and there’s a key drop by the door.",
+  chips:["How much is an MOT?","My brakes feel soft","Can I wait while you do it?"],
+  bell:["Are you open on Saturday?","Do you do servicing?","Where do I leave my keys?","Can I speak to a person?"],
+  a:[{k:/brake|smoke|steam|warning|light|broke|won.t start|noise|leak|urgent/i,a:"I can’t tell you if the car is safe, so please don’t drive it until someone has looked at it. If you’re stuck on the road, get somewhere safe and call your breakdown service. Shall I put you first on the list for a call?",book:1},
+   {k:/wait/i,a:"Yes. An MOT takes about an hour, and there’s a waiting room with coffee. Would you like to book one?",book:1},
+   {k:/service|servicing|oil|tyre/i,a:"An interim service is £129 and a full service is £219 for most cars. Tyres need a quick quote. Shall I ask the team to call you?",book:1},
+   {k:/key/i,a:"There’s a locked key drop to the left of the door. Put your keys in an envelope with your name and registration."},
+   {k:/mot\b|price|cost|much|£/i,a:"An MOT is £45. If your car needs any work, we call with a price before we start. Would you like to book?",book:1}]},
+ Restaurant:{name:"Olive & Ember",shut:"Kitchen closed until 12:00",at:"11:00",
+  hours:"We’re open Tuesday to Sunday, 12 to 10. The kitchen takes last orders at 9:15. We’re closed on Monday.",
+  place:"We’re at 8 Market Row. The car park behind the library is free after 6pm.",
+  chips:["Can I book for eight?","Do you have vegan food?","I have a nut allergy"],
+  bell:["Are you open on Monday?","Do you have a children’s menu?","Is there parking?","Can I speak to a person?"],
+  a:[{k:/allerg|nut|gluten|coeliac|dairy/i,a:"Allergies always go to a person here, so I won’t guess what’s safe. The kitchen can talk you through the menu before you book. Shall I ask them to call you?",book:1},
+   {k:/vegan|vegetarian|veggie/i,a:"Yes. About a third of the menu is vegetarian, and there are four vegan mains. Would you like to book a table?",book:1},
+   {k:/child|kid/i,a:"Yes, there’s a children’s menu at £8.50, and we have three high chairs. Would you like to book?",book:1},
+   {k:/eight|group|party|birthday|deposit/i,a:"We can seat groups of up to 14. For six or more there’s a £10 deposit each, which comes off your bill. What name should the booking be under?",ask:1},
+   {k:/price|cost|much|menu|£/i,a:"Mains are £14 to £24, and there’s a two-course lunch for £18. Would you like to book a table?",book:1}]},
+ Dentist:{name:"Marlow Street Dental",shut:"Closed until 8:30",at:"8:30",
+  hours:"We’re open Monday to Friday, 8:30 to 5:30, and Saturday 9 to 1. We’re closed on Sunday.",
+  place:"We’re at 14 Marlow Street. There are four free spaces behind the building.",
+  chips:["How much is a check-up?","I've broken a tooth","Is there parking?"],
+  bell:["Are you taking new patients?","I'm nervous about the dentist","Are you open on Saturday?","Can I speak to a person?"],
+  a:[{k:/swell|swollen|bleed|pain|hurt|ache|urgent|emergency|broken|broke|knocked|abscess/i,a:"I'm sorry, that sounds uncomfortable. I can’t give medical advice. For urgent dental help now, call NHS 111. If you have trouble breathing or swallowing, or bleeding that won’t stop, call 999. Shall I ask the team to ring you first thing?",book:1},
+   {k:/nervous|scared|anxious|afraid/i,a:"Lots of people feel that way. You can ask for a longer first visit, and we won’t start any treatment that day. Shall I ask someone to call you?",book:1},
+   {k:/new patient|taking|register|join|nhs/i,a:"Yes, we’re taking new private patients. We don’t have NHS places at the moment. Would you like a call about a first check-up?",book:1},
+   {k:/price|cost|much|fee|£|check.?up|hygien|clean|whiten/i,a:"A new patient check-up is £65 and a hygienist visit is £72. Would you like to book one?",book:1}]}
+};
+const shared = b => [
+ {k:/human|person|someone|call me|speak|complain|refund/i,a:"Of course. The team is back at "+b.at+". Shall I ask them to call you?",book:1},
+ {k:/open|hour|close|time|monday|saturday|sunday|weekend/i,a:b.hours},
+ {k:/park|where|address|find/i,a:b.place},
+ {k:/book|appointment|table|cancel|move|reschedul/i,a:"I can pass that to the team. What name should they ask for?",ask:1},
+ {k:/\b(ai|robot|bot|real)\b/i,a:"I'm an AI assistant. I answer everyday questions and pass the rest to the team."},
+ {k:/^(hi|hello|hey)\b/i,a:"Hello! Ask me about prices, opening hours, parking or booking."},
+ {k:/thank/i,a:"You’re welcome. Is there anything else you'd like to know?"}
 ];
-let state = "", lead = "", busy = false;
+let now, answers, timer;
+function choose(k){
+ clearTimeout(timer);busy=false;state="";n=0;now=businesses[k];answers=now.a.concat(shared(now));
+ $("biz").textContent=now.name;$("shut").textContent=now.shut;log.replaceChildren();
+ for(const b of $("pick").children)b.setAttribute("aria-pressed",b.textContent===k);
+ add("Hello, I'm the AI assistant for "+now.name+". The team has gone home, but I can help with prices, hours and booking.","bot");chips();
+}
+let state = "", lead = "", busy = false, n = 0;
 function add(t, who){const d=document.createElement("div");d.className="m "+who;d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight}
 function reply(q){
  if(state==="name"){lead=q;state="phone";return "Thanks, "+q+". What’s the best number to call? This is only a demo, so a made-up one is fine."}
- if(state==="phone"){state="";return "All set. "+lead+" would be at the top of reception’s list at 8:30. Anything else?"}
+ if(state==="phone"){state="";return "All set. "+lead+" would be on the team’s list at "+now.at+". Anything else?"}
  if(state==="offer"){
   if(/^(yes|yeah|yep|ok|okay|sure|please)\b/i.test(q)){state="name";return "Great. What name should they ask for?"}
   if(/^no\b/i.test(q)){state="";return "No problem. Ask me anything else you'd like to know."}
@@ -242,23 +289,22 @@ function reply(q){
  if(hit.book)state="offer"; if(hit.ask)state="name";
  return hit.a;
 }
-function send(q){q=q.trim();if(!q||busy)return;busy=true;add(q,"me");setTimeout(()=>{add(reply(q),"bot");chips();busy=false},450)}
+function send(q){q=q.trim();if(!q||busy)return;busy=true;add(q,"me");timer=setTimeout(()=>{add(reply(q),"bot");chips();busy=false},450)}
 function chips(){
- const set=state==="offer"?["Yes please","No thanks"]:state?[]:["How much is a check-up?","I've broken a tooth","Is there parking?"];
+ const set=state==="offer"?["Yes please","No thanks"]:state?[]:now.chips;
  $("chips").replaceChildren(...set.map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>send(t);return b}));
 }
-add("Hello, I'm the AI assistant for Marlow Street Dental. The team is home for the night, but I can help with prices, hours and booking.","bot");
-chips();
+for(const k in businesses){const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>choose(k);$("pick").append(b)}
+choose("Salon");
 $("ask").onsubmit=e=>{e.preventDefault();send($("q").value);$("q").value=""};
 
-const examples=["Are you taking new patients?","I'm nervous about the dentist","How much is whitening?","Are you open on Saturday?","Can I speak to a person?"];
-let n=0,audio;
+let audio;
 bell.onclick=()=>{
  bell.classList.remove("rung");void bell.offsetWidth;bell.classList.add("rung");setTimeout(()=>bell.classList.remove("rung"),350);
  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
   [[2093,.16],[4390,.07],[6270,.03]].forEach(([f,v])=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+1.3)})}catch(e){}
  if(busy)return;
- state="";send(examples[n++%examples.length]);
+ state="";send(now.bell[n++%now.bell.length]);
  const r=log.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)log.parentNode.scrollIntoView({block:"center"});
 };
 $("demo").onsubmit=e=>{e.preventDefault();
